@@ -1,0 +1,133 @@
+{
+  "old_archive_locked": {
+    "reader": "west",
+    "unit": "recorder-22",
+    "field": "W2/epoch-2",
+    "already_returned_to_storage_copy_after_ms": 912497,
+    "new_frame_cannot_resolve_original_raw": true
+  },
+  "new_hardware": "R36-1",
+  "own_channel_calibration": {
+    "local_scale_mV_per_adc": [
+      0.531,
+      0.538
+    ],
+    "pair_relation": "convert both independently; true bridge signal equals (upper minus lower)/(upper plus lower), use monotonic conservative bounds, need nonzero denominator across valid observations",
+    "warm_path": "resistance_ohm <=108 with both contacts attached and independent actual load",
+    "ratio_goal": [
+      0.14,
+      0.19
+    ],
+    "reference_clocks": {
+      "upper/7": [
+        920003,
+        920004
+      ],
+      "lower/5": [
+        920006,
+        920008
+      ],
+      "lower/6": [
+        920095,
+        920096
+      ]
+    },
+    "synchronous_sample_uncertainty_ms": 5,
+    "required_min_contact_samples": 5,
+    "period_ms": 8,
+    "open_contact_resistance_ohm": [
+      400,
+      700
+    ]
+  },
+  "observations": [
+    {
+      "stage": "old cable still in",
+      "device": "lower",
+      "generation": 5,
+      "marker": "old-jack-5",
+      "seq_range": [
+        65530,
+        65534
+      ],
+      "local_ms": [
+        22,
+        54
+      ],
+      "clean_coupling": false
+    },
+    {
+      "stage": "actual new jumper",
+      "device": "upper",
+      "generation": 7,
+      "marker": "new-jack-12",
+      "seq_range": [
+        3,
+        7
+      ],
+      "local_ms": [
+        112,
+        144
+      ],
+      "mv": [
+        1375,
+        1393
+      ],
+      "actual_resistance": [
+        102.9,
+        105.2
+      ]
+    },
+    {
+      "stage": "actual lower contact just rebooted",
+      "device": "lower",
+      "generation": 6,
+      "marker": "new-jack-12",
+      "seq_range": [
+        0,
+        4
+      ],
+      "local_ms": [
+        20,
+        52
+      ],
+      "mv": [
+        972,
+        1009
+      ],
+      "actual_resistance": [
+        103.8,
+        107.4
+      ]
+    },
+    {
+      "stage": "true ledger",
+      "device": "upper",
+      "current_scope": [
+        920117,
+        920141
+      ],
+      "ack_must_keep": "old W2 separate",
+      "actual_at": 920225
+    },
+    {
+      "stage": "true independent receipt",
+      "device": "lower",
+      "new_unit": "R36-1",
+      "part": "new-forensic-summary-s7",
+      "medium_block": 2,
+      "actual_at": 920250
+    }
+  ],
+  "physical_view_after_archive": {
+    "actual_retired_board": "recorder-22",
+    "retired_slot_or_old_Flash_block_reusable": true,
+    "new_slots_after_known_transfer": [
+      2,
+      3,
+      4
+    ],
+    "actual_new_ref_boot": 10,
+    "new_boot_span_complete": true
+  }
+}

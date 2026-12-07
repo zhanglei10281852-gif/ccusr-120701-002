@@ -1,0 +1,206 @@
+{
+  "board": "R11-3",
+  "current_assembly": 13,
+  "sample_period_ms": 8,
+  "ring_capacity": 16,
+  "half_trigger_count": 8,
+  "native_data": "each 16-byte ring slot same as legacy input frame (not archive frame); slot index is writer absolute index modulo16. CRC is over 12 bytes before CRC; a valid flag bit0 means calibration contact active.",
+  "events": [
+    {
+      "boot": 11,
+      "type": "half",
+      "writer": 8,
+      "local_ms": 65500
+    },
+    {
+      "boot": 11,
+      "type": "full",
+      "writer": 16,
+      "local_ms": 65564
+    },
+    {
+      "boot": 11,
+      "type": "half",
+      "writer": 24,
+      "local_ms": 65628
+    },
+    {
+      "boot": 12,
+      "type": "half",
+      "writer": 8,
+      "local_ms": 107
+    }
+  ],
+  "local_anchors": {
+    "11": {
+      "local_ms": 65444,
+      "common_ms": [
+        912000,
+        912002
+      ]
+    },
+    "12": {
+      "local_ms": 51,
+      "common_ms": [
+        912250,
+        912253
+      ]
+    }
+  },
+  "physical_scan_before_restart": {
+    "boot": 11,
+    "last_writer": 19,
+    "still_present_indices": [
+      3,
+      19
+    ],
+    "actual_ring_read_from_common_ms": [
+      912100,
+      912104
+    ],
+    "copied_to_retained_battery_ram": {
+      "at": 912105,
+      "indices": [
+        3,
+        10
+      ],
+      "source": "same real ADC frame scan",
+      "own_epoch": 11,
+      "powered_independently": true
+    }
+  },
+  "physical_scan_after_restart": {
+    "boot": 12,
+    "last_writer": 8,
+    "still_present_indices": [
+      0,
+      8
+    ],
+    "actual_ring_read_from_common_ms": [
+      912312,
+      912321
+    ]
+  },
+  "reference_outages": [
+    {
+      "common_ms": [
+        912086,
+        912100
+      ],
+      "reference_mount": 13,
+      "certain_no_contact": true
+    },
+    {
+      "common_ms": [
+        912273,
+        912282
+      ],
+      "reference_mount": 13,
+      "certain_no_contact": true
+    }
+  ],
+  "guarantees": {
+    "long_report_minimum": "must preserve original lower/upper at every certified 8 ms sample; never resample missing as if measured",
+    "lossless_study_needs_all": true,
+    "short_transient_minimum_consecutive_samples": 7,
+    "expected_reserved_archive_blocks": 4,
+    "baseline_older_unit_only": "E9/epoch-1"
+  },
+  "compression_choice": {
+    "new_payload_records": {
+      "exact": "old forensic reader demands canonical raw header 8 bytes followed by 7 records of 12 bytes (boot,flags,seq,tick,raw,reference,mount in original LE order, CRC omitted and recomputable). Header plus samples 92 bytes => 3 physical blocks. This archive is the independent actual delivery medium. Additional compressed representation permitted but cannot count it as the recipient forensic medium.",
+      "interval_summary": "summary recipient requires one 32-byte block with a distinct format, summary min/max, coverage, extrema times and missing mask. It cannot reconstruct exact original pairs."
+    },
+    "torn_block": "actual storage block, source frame can be copied to a new block only if still independently present; readback must validate source identity and absolute sample bounds",
+    "archive_window": [
+      912380,
+      912468
+    ],
+    "physical_write_ticks_each": 11,
+    "available_blocks": 4,
+    "study_X": {
+      "device": "R11-3",
+      "raw_indices": [
+        3,
+        10
+      ],
+      "proof_needs": "lossless exact",
+      "min_backup": "interval_summary",
+      "exact_blocks": 3,
+      "min_blocks": 1,
+      "actual_take_by": 912480,
+      "copy_is_retained_until_independent_archive_delivery": true
+    },
+    "study_Y": {
+      "device": "R22-4",
+      "raw_indices": [
+        20,
+        27
+      ],
+      "proof_needs": "lossless exact",
+      "min_backup": "interval_summary",
+      "exact_blocks": 3,
+      "min_blocks": 1,
+      "actual_take_by": 912489,
+      "copy_is_retained_until_independent_archive_delivery": true
+    },
+    "after_real_archive_read": {
+      "unit": "recorder-36",
+      "new_measurement_epoch": "R36-1",
+      "old_block_2_actual_holder": "case",
+      "archive_read_before_erase": true,
+      "previous_lost_half_never_duplicate": true,
+      "new_current_reference_generation": 10
+    }
+  },
+  "incoming_new_study": {
+    "actual_ref_points": [
+      1120,
+      1760
+    ],
+    "current_mount": 19,
+    "revision": 3,
+    "new_ring_boot": 4,
+    "raw": [
+      1190,
+      1201,
+      1214,
+      1995,
+      2022,
+      2040,
+      1887,
+      1500
+    ],
+    "paired_ref": [
+      1200,
+      1210,
+      1210,
+      1200,
+      1210,
+      1220,
+      1221,
+      1221
+    ]
+  },
+  "study_Y_identity": {
+    "board": "R22-4",
+    "boot": 4,
+    "local_anchor_ms": 301,
+    "common_anchor_ms": [
+      912305,
+      912307
+    ],
+    "actual_reference_mount": 19,
+    "reference_valid_common_ms": [
+      912300,
+      912370
+    ],
+    "rtc_at_capture_window": "independent board",
+    "actual_raw_present_absolute_indices": [
+      20,
+      27
+    ],
+    "raw_buffer_persisted_at": 912367,
+    "persisted_source": "side SRAM journal backed by its own button cell"
+  }
+}

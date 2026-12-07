@@ -1,0 +1,119 @@
+{
+  "sector_map": {
+    "0": {
+      "header": "legacy-factory reserved",
+      "erase_count": 4
+    },
+    "1": {
+      "owned": "legacy-E9",
+      "unit": 11,
+      "occupied_pages": [
+        0,
+        1
+      ],
+      "erase_count": 5
+    },
+    "2": {
+      "owned": "legacy-W2",
+      "unit": 22,
+      "occupied_pages": [
+        0
+      ],
+      "erase_count": 3
+    },
+    "3": {
+      "reserve": "recovery",
+      "erase_count": 0
+    },
+    "4": {
+      "empty_for_E_if_chooses": "full East",
+      "erase_count": 1
+    },
+    "5": {
+      "retention": "archived-original",
+      "erase_count": 4
+    },
+    "6": {
+      "empty_for_W_if_chooses": "full West",
+      "erase_count": 1
+    },
+    "7": {
+      "reserve": "restore-copy",
+      "erase_count": 0
+    }
+  },
+  "calibration_fixture_choices": {
+    "East": {
+      "unit": 11,
+      "local_port": "recharge-J8",
+      "energy_actual_mj": [
+        190,
+        206
+      ],
+      "all_pages_after": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "reference_scan_at": [
+        4030,
+        4350
+      ],
+      "original_legacy_min_desk": "case",
+      "full_desk": "front",
+      "actual_full_at": 4730,
+      "absolute_page_indices": true
+    },
+    "West": {
+      "unit": 22,
+      "local_port": "recharge-J8",
+      "energy_actual_mj": [
+        219,
+        229
+      ],
+      "all_pages_after": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "reference_scan_at": [
+        4030,
+        4390
+      ],
+      "original_legacy_min_desk": "front",
+      "full_desk": "case",
+      "actual_full_at": 4765,
+      "absolute_page_indices": true
+    }
+  },
+  "archive_and_next": {
+    "local_actual_old_take_time": [
+      800038,
+      800054
+    ],
+    "archive_raw_sha256": "874fc4fd89f4158f89286a9a07054100ff66740517cfb1c73ce5491c540aebe0",
+    "new_recorder_id": 36,
+    "own_reference_two_points": [
+      785,
+      1662
+    ],
+    "old_unit_reference_points": [
+      815,
+      1588
+    ],
+    "assemble_19_cal": {
+      "adc": [
+        1000,
+        1100
+      ],
+      "reference": [
+        1400,
+        1440
+      ],
+      "valid_current_boot": 10
+    },
+    "need_erase_count_upper": 6
+  }
+}
