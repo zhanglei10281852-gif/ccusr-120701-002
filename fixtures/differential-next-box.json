@@ -4,7 +4,8 @@
     "unit": "recorder-22",
     "field": "W2/epoch-2",
     "already_returned_to_storage_copy_after_ms": 912497,
-    "new_frame_cannot_resolve_original_raw": true
+    "new_frame_cannot_resolve_original_raw": true,
+    "previous_case_medium": "forensic-X.bin or forensic-Y.bin records independent stamp; release after real old desk verification"
   },
   "new_hardware": "R36-1",
   "own_channel_calibration": {
@@ -129,5 +130,11 @@
     ],
     "actual_new_ref_boot": 10,
     "new_boot_span_complete": true
+  },
+  "codec_layout": {
+    "magic": "TSUM",
+    "block_length": 32,
+    "signed_temp_code": "actual Celsius=(code+64)/2",
+    "fields": "magic[4]; unit,epoch,start-seq,end-seq u16 each; tstart,tend u32 each; min/max ADC u16 each; low/high temp signed i8; gap mask u16; CRC32 bytes 0..27 little-endian"
   }
 }

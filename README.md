@@ -15,3 +15,5 @@ node rtc-ring.mjs R11-3 0 本地盘 是DMA环替身，TCP JSON行：read返回�
 recorder-ring-profile.json 的 study_Y_identity 单独定义R22-4自己的共同轴、参比装配和真实槽；X 在重启前已实复制到独立保留 RAM。旧复算台实际交付必须是该文件定义的固定92字节原档，不接受外置压缩副本作为完整证明；两种本地保存可并存。
 
 旧复算台 node forensic-reader.mjs fixtures/forensic-X.bin 11（或Y和22）实际读取92字节原始档，CRAW、编号u16、样本数与格式u8、七条12字节原码；独立样本站的归属由本次实际归档和接触证明保证。node block-tally.mjs upper 0 盘 或 lower 启独立新热桥的校验读端。一行TCP JSON：read，switch/measure/receipt 都带boot、at、fixture、unit，switch 带jumper、measure 带wire、mV和ohm，receipt带blockDigest及confirmedPhysical=true。differential-next-box.json 定义比值、阈值、引线采用及给定的新旧原件关系。
+
+summary-reader.mjs 可读 fixtures/summary-X.bin 11 或 summary-Y.bin 22。契约见 differential-next-box.json。block-tally.mjs 第四参数为外置 archive-block 独立盘，真实 switch 需 actualSwitch=bridge-locked，lower 用 right-probe、upper 用 left-probe。重启清对应真实锁接；receipt 需当前实际同连接、block、unitCode 和实际完整摘要块内容的 SHA256，模块自己读取盘及 CRC，不承认软件单独声称有副本。

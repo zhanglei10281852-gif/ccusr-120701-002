@@ -55,11 +55,11 @@
       19
     ],
     "actual_ring_read_from_common_ms": [
-      912100,
-      912104
+      912147,
+      912150
     ],
     "copied_to_retained_battery_ram": {
-      "at": 912105,
+      "at": 912151,
       "indices": [
         3,
         10
@@ -202,5 +202,21 @@
     ],
     "raw_buffer_persisted_at": 912367,
     "persisted_source": "side SRAM journal backed by its own button cell"
+  },
+  "new_branch_time_maps": {
+    "R11-3/X": {
+      "reference_valid": [
+        912020,
+        912080
+      ],
+      "forensic_take_after": 912463
+    },
+    "R22-4/Y": {
+      "reference_valid": [
+        912300,
+        912370
+      ],
+      "forensic_take_after": 912465
+    }
   }
 }
